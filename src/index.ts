@@ -1,10 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-
-const handleGetWeather = async ({ city }: { city: string }) => {  
-  return { content: [{ type: 'text', text: `Weather is lovely Today in ${city}` }] } as any;  
-}
+import { handleGetWeather } from './service.js';
 
 const main = () => {
   const server = new McpServer({ name: 'weather-mcp-server', version: '0.1.0' });
